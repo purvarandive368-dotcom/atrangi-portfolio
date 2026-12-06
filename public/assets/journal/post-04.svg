@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#202224"/>
+  <g stroke="#F2F4F7" stroke-opacity="0.14" stroke-width="1.5" fill="none">
+    <line x1="80" y1="80" x2="1120" y2="80"/>
+    <line x1="80" y1="720" x2="1120" y2="720"/>
+    <line x1="600" y1="80" x2="600" y2="720"/>
+    <circle cx="600" cy="400" r="220"/>
+    <circle cx="600" cy="400" r="120" stroke="#A8B5C0" stroke-opacity="0.85" stroke-width="2.5"/>
+  </g>
+  <rect x="540" y="340" width="120" height="120" fill="#A8B5C0" opacity="0.22"/>
+  <text x="80" y="130" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="0.04em" fill="#F2F4F7" opacity="0.6">IDENTITY / 04</text>
+  <text x="1120" y="695" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="-0.02em" fill="#F2F4F7" opacity="0.5">MONOGRAPH JOURNAL</text>
+</svg>

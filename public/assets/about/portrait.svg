@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1E1E"/>
+      <stop offset="100%" stop-color="#0B0B0B"/>
+    </linearGradient>
+    <radialGradient id="plight" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#pbg)"/>
+  <rect width="800" height="1000" fill="url(#plight)"/>
+  <!-- Architectural studio light beam -->
+  <polygon points="0,120 800,320 800,560 0,360" fill="#FFFFFF" opacity="0.04"/>
+  <!-- Minimal monochrome studio portrait silhouette -->
+  <circle cx="400" cy="365" r="118" fill="#E6E6E6" opacity="0.9"/>
+  <path d="M 160 1000 C 170 725 255 580 400 580 C 545 580 630 725 640 1000 Z" fill="#D8D8D8" opacity="0.88"/>
+  <!-- Shadow split -->
+  <path d="M 400 247 A 118 118 0 0 1 400 483 Z" fill="#111111" opacity="0.28"/>
+  <path d="M 400 580 C 545 580 630 725 640 1000 L 400 1000 Z" fill="#111111" opacity="0.22"/>
+  <!-- Subtle framing hairline -->
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="58" y="82" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="14" letter-spacing="0.06em" fill="#FFFFFF" opacity="0.45">STUDIO PORTRAIT — TORONTO</text>
+  <text x="742" y="942" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="14" letter-spacing="0.04em" fill="#FFFFFF" opacity="0.4">35MM MONOCHROME</text>
+</svg>

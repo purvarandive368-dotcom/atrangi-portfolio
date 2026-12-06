@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.16);
+  --hover-fill: rgba(255, 255, 255, 0.05);
+  --surface-translucent: rgba(0, 0, 0, 0.8);
+  --inv-bg: #ffffff;
+  --inv-fg: #000000;
+  --inv-border: rgba(0, 0, 0, 0.12);
+  --const-white: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.7);
+  --accent: #f2c230;
+
+  /* Floating navbar surface (inverted polarity) */
+  --nb-bg: rgba(255, 255, 255, 0.9);
+  --nb-fg: #000000;
+  --nb-muted: rgba(0, 0, 0, 0.45);
+  --nb-border: rgba(0, 0, 0, 0.12);
+  --nb-hover: rgba(0, 0, 0, 0.06);
+
+  /* Home 3D strip radial vignette shade */
+  --st-shade: rgba(0, 0, 0, 0.94);
+
+  /* Global geometry */
+  --radius: 4px;
+  --page-px: 40px;
+  --nb-top: 16px;
+  --nb-h: 50px;
+  --nb-gap: 4px;
+  --nb-w: 440px;
+  --nb-w-open: 470px;
+  --ease-expo: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --fg-muted: rgba(0, 0, 0, 0.4);
+  --border: rgba(0, 0, 0, 0.16);
+  --hover-fill: rgba(0, 0, 0, 0.05);
+  --surface-translucent: rgba(255, 255, 255, 0.8);
+  --inv-bg: #000000;
+  --inv-fg: #ffffff;
+  --inv-border: rgba(255, 255, 255, 0.12);
+  --const-white: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.7);
+  --accent: #f2c230;
+
+  --nb-bg: rgba(0, 0, 0, 0.9);
+  --nb-fg: #ffffff;
+  --nb-muted: rgba(255, 255, 255, 0.48);
+  --nb-border: rgba(255, 255, 255, 0.14);
+  --nb-hover: rgba(255, 255, 255, 0.08);
+
+  --st-shade: rgba(255, 255, 255, 0.94);
+}
+
+@media (max-width: 809.98px) {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --page-px: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+/* ==========================================================================
+   Typography Scale (Desktop >=1200 / Tablet 810-1199 / Mobile <=809)
+   ========================================================================== */
+
+.t-display {
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-h1 {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.t-h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.t-h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.t-h4 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.t-h5 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.t-h6 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.t-body-lg {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.t-body-md {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.t-body-sm {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.t-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1199.98px) and (min-width: 810px) {
+  .t-display { font-size: 120px; }
+  .t-h1 { font-size: 52px; }
+  .t-h2 { font-size: 40px; }
+  .t-h3 { font-size: 24px; }
+  .t-body-lg { font-size: 28px; }
+  .t-body-md { font-size: 18px; }
+}
+
+@media (max-width: 809.98px) {
+  .t-display { font-size: 88px; }
+  .t-h1 { font-size: 40px; }
+  .t-h2 { font-size: 34px; }
+  .t-h3 { font-size: 22px; }
+  .t-body-lg { font-size: 24px; letter-spacing: -0.02em; }
+  .t-body-md { font-size: 18px; line-height: 1.4; }
+}
+
+/* ==========================================================================
+   Reusable Layout & Micro-Interaction Primitives
+   ========================================================================== */
+
+.page-shell {
+  width: 100%;
+  padding-left: var(--page-px);
+  padding-right: var(--page-px);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--border);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--border);
+}
+
+/* Dual-layer animated underline sweep (0.55s cubic-bezier(.7,0,.2,1)) */
+.sweep-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sweep-link::before,
+.sweep-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.sweep-link::before {
+  opacity: 0.3;
+}
+
+.sweep-link::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.sweep-link:hover::after,
+.sweep-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Smooth CSS Grid 0fr -> 1fr accordion */
+.acc-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-expo);
+}
+
+.acc-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.acc-grid > .acc-inner {
+  overflow: hidden;
+}
+
+/* Pill buttons (Filters, Contact radio chips) */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-btn:hover {
+  background: var(--hover-fill);
+}
+
+.pill-btn[data-active="true"] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+
+/* Primary inverted button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--inv-bg);
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.86;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Work index hover dim group */
+.work-list[data-hovered="true"] .work-row:not([data-active-row="true"]) {
+  opacity: 0.2;
+}
+
+.work-row {
+  transition: opacity 0.4s ease;
+}
+
+/* Takeaways statement hover spotlight */
+.takeaway-list[data-hovered="true"] .takeaway-item:not([data-active="true"]) {
+  opacity: 0.34;
+}
+
+.takeaway-item {
+  transition: opacity 0.4s ease, transform 0.45s var(--ease-expo);
+}
+
+/* Internship memory gallery: B&W default -> smooth original full colour on hover/tap */
+.memory-photo {
+  filter: grayscale(100%);
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter;
+}
+
+.memory-tile:hover .memory-photo,
+.memory-tile:focus-visible .memory-photo,
+.memory-tile[data-revealed="true"] .memory-photo {
+  filter: grayscale(0%);
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
