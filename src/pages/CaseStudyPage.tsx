@@ -259,7 +259,9 @@ export function CaseStudyPage() {
             )}
 
             {/* Optional Bottom Case Study Video Block */}
-            {project.video && <CaseStudyVideoBlock video={project.video} />}
+            {project.videos && project.videos.length > 0 && (
+              <CaseStudyVideoBlock videos={project.videos} />
+            )}
           </div>
 
           {/* Column 3: Right Sticky Thumbnail Rail (Desktop) */}

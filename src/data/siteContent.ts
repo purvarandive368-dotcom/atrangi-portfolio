@@ -22,7 +22,8 @@ export interface ProjectLiveLink {
 }
 
 export interface ProjectVideo {
-  eyebrow: string;
+  id: string;
+  label: string;
   title: string;
   caption: string;
   src: string;
@@ -43,7 +44,7 @@ export interface Project {
   tools: string;
   services: string[];
   liveLinks?: ProjectLiveLink[];
-  video?: ProjectVideo;
+  videos?: ProjectVideo[];
   coverImage: string;
   coverAlt: string;
   gallery: ProjectGalleryItem[];
@@ -381,15 +382,28 @@ export const projects: Project[] = [
       outcome:
         'Delivered a versatile cross-discipline graphic portfolio spanning logos, event print, social campaigns, educational card systems, and motion production.',
     },
-    video: {
-      eyebrow: 'Ekotek Pro One 3600',
-      title: 'AI Product Video',
-      caption:
-        'An AI-generated product film for the Ekotek Pro One 3600 inverter, created from product photos through scripting, image and video prompts, and a final edit in After Effects.',
-      src: '/assets/projects/pro-one-3600.mp4',
-      poster: '/assets/projects/pro-one-3600-poster.jpg',
-      ariaLabel: 'Ekotek Pro One 3600 AI product video',
-    },
+    videos: [
+      {
+        id: 'ekotek-pro-one-3600',
+        label: 'Ekotek Pro One 3600',
+        title: 'AI Product Video',
+        caption:
+          'An AI-generated product film for the Ekotek Pro One 3600 inverter, created from product photos through scripting, image and video prompts, and a final edit in After Effects.',
+        src: '/assets/projects/pro-one-3600.mp4',
+        poster: '/assets/projects/pro-one-3600-poster.jpg',
+        ariaLabel: 'Ekotek Pro One 3600 AI product video',
+      },
+      {
+        id: 'ekotek-magic-bulb',
+        label: 'Ekotek Magic Bulb',
+        title: 'AI Product Video',
+        caption:
+          'An AI-generated product film for the Ekotek Magic Bulb, a rechargeable emergency bulb, made from product photos through scripting, image and video prompts, and a final edit in After Effects.',
+        src: '/assets/projects/ekotek-magic-bulb.mp4',
+        poster: '/assets/projects/ekotek-magic-bulb-poster.jpg',
+        ariaLabel: 'Ekotek Magic Bulb AI product video',
+      },
+    ],
   },
   {
     slug: 'crafx-network',
