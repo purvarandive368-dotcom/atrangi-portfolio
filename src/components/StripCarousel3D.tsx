@@ -1,34 +1,33 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Project } from '../data/siteContent';
 import { useNavbar } from '../context/NavbarContext';
+import { useTheme } from '../context/ThemeContext';
+import {
+  computeTrackMetrics,
+  hitTestTrackCard,
+  shortestDelta,
+  TrackMetrics,
+  WebGLPinchTrack,
+  WebGLTrackState,
+  wrapIndex,
+} from './WebGLPinchTrack';
 
 interface StripCarousel3DProps {
   projects: Project[];
-}
-
-function wrapIndex(i: number, len: number) {
-  return ((i % len) + len) % len;
-}
-
-function shortestDelta(from: number, to: number, len: number) {
-  let d = (to - from) % len;
-  if (d > len / 2) d -= len;
-  if (d < -len / 2) d += len;
-  return d;
-}
-
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3);
 }
 
 export function StripCarousel3D({ projects }: StripCarousel3DProps) {
   const count = projects.length;
   const navigate = useNavigate();
   const { setNavbarState } = useNavbar();
+  const { theme } = useTheme();
 
-  // Continuous physics state (frame-rate independent)
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const tickRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // Continuous frame-rate-independent physics refs (updated in rAF, zero React thrashing)
   const posRef = useRef(0);
   const velRef = useRef(0);
   const targetRef = useRef<number | null>(0);
@@ -39,17 +38,23 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
   const lastPointerTimeRef = useRef(0);
   const dragVelocityRef = useRef(0);
   const dragMovedRef = useRef(false);
+  const pointerIdRef = useRef<number | null>(null);
   const wheelSnapTimerRef = useRef<number | null>(null);
-  const introStartRef = useRef<number | null>(null);
-
-  const [renderPos, setRenderPos] = useState(0);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [centerHovered, setCenterHovered] = useState(false);
-  const [introElapsed, setIntroElapsed] = useState(0);
-  const [viewportWidth, setViewportWidth] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth : 1440
+  const introStartRef = useRef<number>(
+    typeof performance !== 'undefined' ? performance.now() : 0
   );
+  const isDarkRef = useRef(theme === 'dark');
+  const metricsRef = useRef<TrackMetrics>(
+    computeTrackMetrics(
+      typeof window !== 'undefined' ? window.innerWidth : 1440,
+      typeof window !== 'undefined' ? window.innerHeight : 900
+    )
+  );
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [fallbackPos, setFallbackPos] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -57,24 +62,33 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
   );
 
   const activeProject = projects[activeIdx];
-  const isDesktop = viewportWidth >= 1024;
-  const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
+  const useFallback = !webglAvailable || reducedMotion;
 
-  // Responsive viewport & prefers-reduced-motion listeners
+  // Keep theme ref in sync without recreating WebGL context
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
+    isDarkRef.current = theme === 'dark';
+  }, [theme]);
+
+  // Watch prefers-reduced-motion & window resize (for fallback mode metrics)
+  useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotionChange = () => setReducedMotion(mq.matches);
+    const onResize = () => {
+      metricsRef.current = computeTrackMetrics(
+        window.innerWidth,
+        window.innerHeight
+      );
+    };
 
-    window.addEventListener('resize', onResize, { passive: true });
     mq.addEventListener('change', onMotionChange);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
-      window.removeEventListener('resize', onResize);
       mq.removeEventListener('change', onMotionChange);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
-  // Sync floating navbar center tile label + progress bar
+  // Sync floating navbar center tile label & progress bar (navbar itself untouched)
   useEffect(() => {
     setNavbarState({
       label: `${activeProject.title.toUpperCase()}, ${activeIdx + 1} OF ${count}`,
@@ -83,49 +97,82 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     });
   }, [activeIdx, activeProject.title, count, setNavbarState]);
 
-  // 60fps+ requestAnimationFrame spring / inertia & intro animation loop
+  const handleWebGLUnavailable = useCallback(() => {
+    setWebglAvailable(false);
+  }, []);
+
+  // Stable reference bundle shared with the WebGL canvas renderer
+  const webglState = useMemo<WebGLTrackState>(
+    () => ({
+      posRef,
+      velRef,
+      introStartRef,
+      metricsRef,
+      isDarkRef,
+    }),
+    []
+  );
+
+  // Unified 60fps requestAnimationFrame physics & tick-ruler animation loop
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
-    if (introStartRef.current === null) {
-      introStartRef.current = reducedMotion ? performance.now() - 2000 : performance.now();
-    }
+
+    const updateTicksDOM = (pos: number) => {
+      const centerFloat = wrapIndex(pos, count);
+      for (let i = 0; i < count; i++) {
+        const el = tickRefs.current[i];
+        if (!el) continue;
+        const d = Math.abs(shortestDelta(centerFloat, i, count));
+        const scaleY = Math.max(1, 2.5 - d * 0.95);
+        const opacity = Math.max(0.24, 1 - d * 0.44);
+        el.style.transform = `scaleY(${scaleY.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+      }
+    };
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      // Update first-load staggered intro progress (0 .. 1200ms)
-      const elapsedIntro = now - (introStartRef.current ?? now);
-      if (elapsedIntro <= 1250) {
-        setIntroElapsed(reducedMotion ? 2000 : elapsedIntro);
-      }
-
-      if (!draggingRef.current && targetRef.current !== null) {
+      if (draggingRef.current) {
+        // Decay drag velocity cleanly when user pauses pointer mid-drag
+        const sinceMove = now - lastPointerTimeRef.current;
+        if (sinceMove > 40) {
+          dragVelocityRef.current *= Math.pow(0.08, dt);
+        }
+        velRef.current = dragVelocityRef.current;
+      } else if (targetRef.current !== null) {
         if (reducedMotion) {
           if (posRef.current !== targetRef.current) {
             posRef.current = targetRef.current;
             velRef.current = 0;
-            setRenderPos(posRef.current);
           }
         } else {
-          // Critically-damped spring (~0.72s smooth ease-out settle, zero jitter)
-          const stiffness = 62;
-          const damping = 15.8;
+          // Smooth eased spring (~0.82s critically-damped settle)
+          const stiffness = 52;
+          const damping = 14.5;
           const displacement = targetRef.current - posRef.current;
           const accel = stiffness * displacement - damping * velRef.current;
           velRef.current += accel * dt;
           posRef.current += velRef.current * dt;
 
           if (
-            Math.abs(displacement) < 0.0006 &&
-            Math.abs(velRef.current) < 0.002
+            Math.abs(displacement) < 0.0005 &&
+            Math.abs(velRef.current) < 0.0015
           ) {
             posRef.current = targetRef.current;
             velRef.current = 0;
           }
-          setRenderPos(posRef.current);
         }
+      }
+
+      updateTicksDOM(posRef.current);
+
+      if (useFallback) {
+        setFallbackPos((prev) =>
+          Math.abs(prev - posRef.current) > 0.0005 ? posRef.current : prev
+        );
       }
 
       const nearest = wrapIndex(Math.round(posRef.current), count);
@@ -134,9 +181,10 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
       rafId = requestAnimationFrame(tick);
     };
 
+    updateTicksDOM(posRef.current);
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [count, reducedMotion]);
+  }, [count, reducedMotion, useFallback]);
 
   const goToIndex = useCallback(
     (idx: number) => {
@@ -172,7 +220,7 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     if (Math.abs(rawDelta) < 1) return;
 
     const currentTarget = targetRef.current ?? posRef.current;
-    targetRef.current = currentTarget + rawDelta * 0.0026;
+    targetRef.current = currentTarget + rawDelta * 0.0024;
 
     if (wheelSnapTimerRef.current) {
       window.clearTimeout(wheelSnapTimerRef.current);
@@ -183,8 +231,6 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
   };
 
   // Pointer drag & touch swipe with momentum/inertia
-  const pointerIdRef = useRef<number | null>(null);
-
   const handlePointerDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
     draggingRef.current = true;
@@ -197,7 +243,6 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     dragVelocityRef.current = 0;
     velRef.current = 0;
     targetRef.current = null;
-    setCenterHovered(false);
     setIsDragging(true);
   };
 
@@ -205,6 +250,7 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     if (!draggingRef.current) return;
     const now = performance.now();
     const dxTotal = e.clientX - dragStartXRef.current;
+
     if (Math.abs(dxTotal) > 6 && !dragMovedRef.current) {
       dragMovedRef.current = true;
       if (pointerIdRef.current !== null) {
@@ -216,23 +262,30 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
       }
     }
 
-    const sensitivity = isDesktop ? 560 : isTablet ? 400 : 280;
+    const m = metricsRef.current;
+    const sensitivity = m.isDesktop
+      ? Math.max(460, m.width * 0.42)
+      : m.isTablet
+        ? Math.max(360, m.width * 0.56)
+        : Math.max(250, m.width * 0.72);
+
     const nextPos = dragStartPosRef.current - dxTotal / sensitivity;
 
     const dtMs = Math.max(8, now - lastPointerTimeRef.current);
     const instantVel =
       -((e.clientX - lastPointerXRef.current) / sensitivity) / (dtMs / 1000);
-    dragVelocityRef.current = dragVelocityRef.current * 0.55 + instantVel * 0.45;
+    dragVelocityRef.current = dragVelocityRef.current * 0.52 + instantVel * 0.48;
 
     lastPointerXRef.current = e.clientX;
     lastPointerTimeRef.current = now;
 
     posRef.current = nextPos;
-    setRenderPos(nextPos);
+    velRef.current = dragVelocityRef.current;
   };
 
   const finishDrag = (e?: React.PointerEvent) => {
     if (!draggingRef.current) return;
+    const wasMoved = dragMovedRef.current;
     draggingRef.current = false;
     setIsDragging(false);
 
@@ -247,14 +300,39 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     }
     pointerIdRef.current = null;
 
-    // Project momentum smoothly (clamped to +/- 2 cards max for natural control)
-    const v = Math.max(-6, Math.min(6, dragVelocityRef.current));
-    const projected = posRef.current + (reducedMotion ? 0 : v * 0.24);
-    velRef.current = reducedMotion ? 0 : v * 0.65;
+    // Handle click on WebGL canvas (when pointer didn't drag)
+    if (!wasMoved && e && !useFallback && sectionRef.current) {
+      const rect = sectionRef.current.getBoundingClientRect();
+      const hitIdx = hitTestTrackCard(
+        e.clientX,
+        e.clientY,
+        rect,
+        posRef.current,
+        count,
+        metricsRef.current
+      );
+      if (hitIdx !== -1) {
+        const hitRel = Math.abs(
+          shortestDelta(wrapIndex(posRef.current, count), hitIdx, count)
+        );
+        if (hitIdx === activeIdx && hitRel < 0.35) {
+          targetRef.current = Math.round(posRef.current);
+          navigate(`/work/${projects[hitIdx].slug}`);
+          return;
+        }
+        goToIndex(hitIdx);
+        return;
+      }
+    }
+
+    // Project momentum smoothly and snap to nearest card with eased spring
+    const v = Math.max(-5.5, Math.min(5.5, dragVelocityRef.current));
+    const projected = posRef.current + (reducedMotion ? 0 : v * 0.26);
+    velRef.current = reducedMotion ? 0 : v * 0.62;
     targetRef.current = Math.round(projected);
   };
 
-  const handleCardClick = (index: number, slug: string) => {
+  const handleFallbackCardClick = (index: number, slug: string) => {
     if (dragMovedRef.current) return;
     if (index === activeIdx) {
       navigate(`/work/${slug}`);
@@ -263,42 +341,30 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
     }
   };
 
-  // Continuous circular distance for smooth tick wave cascade
-  const tickDist = (idx: number) => {
-    const centerFloat = wrapIndex(renderPos, count);
-    return Math.abs(shortestDelta(centerFloat, idx, count));
-  };
-
-  // Desktop 60-65% viewport width; Tablet/Mobile single prominent card with edge slivers
-  const cardWidthStyle = isDesktop
-    ? 'min(62vw, 56vh * 1.592, 920px)'
-    : isTablet
-      ? 'min(74vw, 52vh * 1.592, 640px)'
-      : 'min(82vw, 44vh * 1.592, 360px)';
-
   return (
     <section
+      ref={sectionRef}
       data-strip
-      aria-label="Featured projects 3D gallery"
+      aria-label="Featured projects gallery"
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}
       onPointerCancel={finishDrag}
-      className="relative w-full h-[100dvh] select-none touch-pan-y"
+      className="relative w-full h-[100dvh] select-none touch-pan-y bg-[var(--bg)]"
       style={{
         overflow: 'clip',
         cursor: isDragging ? 'grabbing' : 'grab',
-        containerType: 'size',
       }}
     >
       {/* Top Centred Counter Pill just below the Navbar ("PROJECT NAME, 2 OF 6") */}
       <div
+        data-strip-pill
         className="fixed left-1/2 -translate-x-1/2 z-30 pointer-events-none"
-        style={{ top: '78px' }}
+        style={{ top: '76px' }}
       >
         <div
-          className="h-[30px] px-3.5 rounded-[4px] border border-[var(--border)] flex items-center justify-center overflow-hidden max-w-[calc(100vw-32px)]"
+          className="h-[28px] px-3.5 rounded-[4px] border border-[var(--border)] flex items-center justify-center overflow-hidden max-w-[calc(100vw-32px)]"
           style={{
             backgroundColor: 'var(--surface-translucent)',
             backdropFilter: 'blur(12px)',
@@ -308,9 +374,9 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
           <AnimatePresence mode="wait">
             <motion.span
               key={activeProject.slug}
-              initial={reducedMotion ? { opacity: 0 } : { y: 10, opacity: 0 }}
+              initial={reducedMotion ? { opacity: 0 } : { y: 9, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={reducedMotion ? { opacity: 0 } : { y: -10, opacity: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { y: -9, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.4, 0, 0.2, 1] }}
               className="t-label whitespace-nowrap truncate tabular-nums"
             >
@@ -320,84 +386,26 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
         </div>
       </div>
 
-      {/* 3D Cylindrical Perspective Stage */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        style={{
-          perspective: isDesktop ? '1600px' : '1200px',
-          perspectiveOrigin: '50% 48%',
-        }}
-      >
+      {/* WebGL Hourglass / Pinch Track Canvas (or Clean CSS Fade Fallback) */}
+      {!useFallback ? (
+        <WebGLPinchTrack
+          projects={projects}
+          state={webglState}
+          onWebGLUnavailable={handleWebGLUnavailable}
+        />
+      ) : (
         <div
-          className="relative w-full h-full flex items-center justify-center pointer-events-none"
-          style={{ transformStyle: 'preserve-3d' }}
+          data-strip-fallback
+          className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none"
         >
           {projects.map((proj, idx) => {
-            const centerFloat = wrapIndex(renderPos, count);
+            const centerFloat = wrapIndex(fallbackPos, count);
             const rel = shortestDelta(centerFloat, idx, count);
             const absRel = Math.abs(rel);
-
-            // Hide far-back cards cleanly before they wrap behind the cylinder
-            if (absRel > 2.45) return null;
+            if (absRel > 1.8) return null;
 
             const isCenter = idx === activeIdx && absRel < 0.35;
-
-            // First-load staggered fly-in from sides
-            const staggerDelayMs = Math.min(280, Math.round(absRel * 110));
-            const rawIntroT = reducedMotion
-              ? 1
-              : Math.max(0, Math.min(1, (introElapsed - staggerDelayMs) / 760));
-            const introT = easeOutCubic(rawIntroT);
-            const introOffsetX =
-              (1 - introT) * (rel === 0 ? 0 : Math.sign(rel) * 65);
-            const introOffsetY = (1 - introT) * (rel === 0 ? 28 : 12);
-            const introScale = 0.94 + introT * 0.06;
-
-            // Continuous cylindrical geometry
-            let xPercent = 0;
-            let zPx = 0;
-            let rotateY = 0;
-            let scale = 1;
-            let blurPx = 0;
-            let opacity = 1;
-
-            if (reducedMotion) {
-              xPercent = rel * 106;
-              opacity = Math.max(0, 1 - absRel * 0.85);
-            } else if (isDesktop) {
-              const theta = rel * 0.43; // wide cylinder curvature
-              xPercent = Math.sin(theta) * 238 + introOffsetX;
-              zPx = -(1 - Math.cos(theta)) * 960 - absRel * 70;
-              rotateY = -rel * 27;
-              scale = Math.max(0.72, 1 - Math.pow(absRel, 1.15) * 0.145);
-              blurPx = Math.min(4.2, Math.max(0, (absRel - 0.14) * 2.1));
-              opacity =
-                absRel > 2.05
-                  ? Math.max(0, (2.45 - absRel) / 0.4) * 0.3
-                  : Math.max(0.28, 1 - Math.pow(absRel, 1.18) * 0.34);
-            } else {
-              // Tablet & mobile: reduced curvature, large centre card + side slivers
-              xPercent = rel * 104 + introOffsetX;
-              zPx = -Math.pow(absRel, 1.35) * 125;
-              rotateY = -rel * 13;
-              scale = Math.max(0.84, 1 - absRel * 0.11);
-              blurPx = Math.min(2.2, Math.max(0, (absRel - 0.18) * 1.4));
-              opacity =
-                absRel > 1.7
-                  ? Math.max(0, (2.2 - absRel) / 0.5) * 0.35
-                  : Math.max(0.32, 1 - absRel * 0.42);
-            }
-
-            // Centre card subtle hover lift & scale only
-            const hoverLiftY =
-              isCenter && centerHovered && !isDragging && !reducedMotion ? -7 : 0;
-            const hoverScale =
-              isCenter && centerHovered && !isDragging && !reducedMotion
-                ? 1.018
-                : 1;
-
-            const finalScale = scale * introScale * hoverScale;
-            const finalOpacity = opacity * introT;
+            const opacity = Math.max(0, 1 - absRel * 0.72);
 
             return (
               <div
@@ -405,36 +413,24 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
                 role="button"
                 tabIndex={isCenter ? 0 : -1}
                 aria-label={isCenter ? `Open ${proj.title}` : `Focus ${proj.title}`}
-                onClick={() => handleCardClick(idx, proj.slug)}
-                onMouseEnter={() => {
-                  if (isCenter) setCenterHovered(true);
-                }}
-                onMouseLeave={() => {
-                  if (isCenter) setCenterHovered(false);
-                }}
+                onClick={() => handleFallbackCardClick(idx, proj.slug)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    handleCardClick(idx, proj.slug);
+                    handleFallbackCardClick(idx, proj.slug);
                   }
                 }}
-                className="absolute pointer-events-auto will-change-transform rounded-[4px] overflow-hidden shadow-2xl"
+                className="absolute pointer-events-auto rounded-[6px] overflow-hidden border border-[var(--border)]"
                 style={{
-                  width: cardWidthStyle,
-                  aspectRatio: '1.592 / 1',
-                  transform: `translate3d(${xPercent}%, calc(-3% + ${introOffsetY + hoverLiftY}px), ${zPx}px) rotateY(${rotateY}deg) scale(${finalScale})`,
-                  opacity: finalOpacity,
-                  filter: blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none',
-                  zIndex: Math.round(50 - absRel * 12),
-                  cursor: isDragging
-                    ? 'grabbing'
-                    : isCenter
-                      ? 'pointer'
-                      : 'grab',
-                  border: '1px solid var(--border)',
+                  width: 'min(46vw, 760px)',
+                  maxWidth: '84vw',
+                  aspectRatio: '1.35 / 1',
+                  transform: `translate3d(${rel * 104}%, -4%, 0)`,
+                  opacity,
                   transition: isDragging
                     ? 'none'
-                    : 'filter 0.18s linear',
+                    : 'transform 0.35s ease, opacity 0.35s ease',
+                  cursor: isDragging ? 'grabbing' : isCenter ? 'pointer' : 'grab',
                 }}
               >
                 <img
@@ -449,35 +445,28 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
             );
           })}
         </div>
+      )}
+
+      {/* Accessible Screen-Reader / Keyboard Focus Target for Active Card */}
+      <div className="sr-only">
+        <Link to={`/work/${activeProject.slug}`}>
+          Open {activeProject.title} case study
+        </Link>
       </div>
 
-      {/* Subtle Radial Vignette Overlay (respects light & dark themes via --st-shade) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20"
-        style={{
-          background:
-            'radial-gradient(125% 92% at 50% 46%, transparent 56%, var(--st-shade) 100%)',
-          opacity: 0.55,
-        }}
-      />
-
-      {/* Bottom Progress Ticks + Active Project Caption Stack */}
+      {/* Bottom Title Block: Vertical Tick Ruler + Project Name + Category/Year + VIEW PROJECT */}
       <div
         data-strip-bot
-        className="absolute left-0 right-0 bottom-[24px] z-30 flex flex-col items-center text-center px-5 md:px-10 pointer-events-none"
+        className="absolute left-0 right-0 bottom-[22px] z-30 flex flex-col items-center text-center px-5 md:px-10 pointer-events-none"
       >
-        {/* Interactive Progress Ticks Ruler */}
+        {/* Tiny Vertical Tick Marks Ruler */}
         <div
           data-strip-rail
           role="tablist"
           aria-label="Project selector"
-          className="flex items-center justify-center h-[28px] mb-2.5 pointer-events-auto"
+          className="flex items-center justify-center h-[26px] mb-2 pointer-events-auto"
         >
           {projects.map((proj, idx) => {
-            const d = tickDist(idx);
-            const scaleY = Math.max(1, 2.5 - d * 0.95);
-            const opacity = Math.max(0.24, 1 - d * 0.42);
             const isSelected = idx === activeIdx;
 
             return (
@@ -491,11 +480,14 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
                 className="w-[10px] sm:w-[9px] h-full flex items-center justify-center cursor-pointer bg-transparent border-0 p-0"
               >
                 <i
-                  className="block w-[1.5px] h-[8px] rounded-full transition-colors duration-200"
+                  ref={(el) => {
+                    tickRefs.current[idx] = el;
+                  }}
+                  className="block w-[1.5px] h-[8px] rounded-full will-change-transform"
                   style={{
-                    backgroundColor: isSelected ? 'var(--fg)' : 'var(--fg)',
-                    transform: `scaleY(${scaleY.toFixed(2)})`,
-                    opacity: Number(opacity.toFixed(2)),
+                    backgroundColor: 'var(--fg)',
+                    opacity: isSelected ? 1 : 0.3,
+                    transform: `scaleY(${isSelected ? 2.5 : 1})`,
                   }}
                 />
               </button>
@@ -503,66 +495,41 @@ export function StripCarousel3D({ projects }: StripCarousel3DProps) {
           })}
         </div>
 
-        {/* Per-Letter Staggered Active Project Title */}
-        <div
-          data-strip-name
-          className="overflow-hidden h-[42px] sm:h-[44px] md:h-[48px] flex items-center justify-center max-w-full"
-        >
-          <AnimatePresence mode="wait">
-            <motion.h1
-              key={activeProject.slug}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="m-0 font-bold uppercase tracking-[-0.05em] leading-[1] text-[22px] sm:text-[30px] md:text-[38px] flex whitespace-nowrap"
+        {/* Animated Project Title + Category/Year + View Project CTA (~300ms transition) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeProject.slug}
+            initial={reducedMotion ? { opacity: 0 } : { y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { y: -14, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            className="flex flex-col items-center max-w-full"
+          >
+            <h1
+              data-strip-name
+              className="m-0 font-bold uppercase tracking-[-0.05em] leading-[1.02] text-[22px] sm:text-[30px] md:text-[38px] whitespace-nowrap max-w-full truncate"
             >
-              {activeProject.title.split('').map((char, i) => (
-                <motion.span
-                  key={`${activeProject.slug}-${i}`}
-                  variants={{
-                    initial: reducedMotion ? { opacity: 0 } : { y: '105%', opacity: 0 },
-                    animate: {
-                      y: '0%',
-                      opacity: 1,
-                      transition: {
-                        duration: reducedMotion ? 0.2 : 0.34,
-                        delay: reducedMotion ? 0 : i * 0.015,
-                        ease: [0.7, 0, 0.2, 1],
-                      },
-                    },
-                    exit: {
-                      y: reducedMotion ? '0%' : '-105%',
-                      opacity: 0,
-                      transition: {
-                        duration: reducedMotion ? 0.15 : 0.2,
-                        delay: reducedMotion ? 0 : i * 0.008,
-                        ease: [0.7, 0, 0.2, 1],
-                      },
-                    },
-                  }}
-                  className="inline-block will-change-transform"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
-              ))}
-            </motion.h1>
-          </AnimatePresence>
-        </div>
+              {activeProject.title}
+            </h1>
 
-        {/* Meta & View Project CTA */}
-        <div
-          data-strip-side
-          className="mt-1.5 flex flex-wrap items-center justify-center gap-x-[22px] gap-y-1.5 t-body-sm pointer-events-auto"
-        >
-          <span className="opacity-55">
-            {activeProject.year
-              ? `${activeProject.category} · ${activeProject.year}`
-              : activeProject.category}
-          </span>
-          <Link to={`/work/${activeProject.slug}`} className="sweep-link font-medium">
-            View project
-          </Link>
-        </div>
+            <div
+              data-strip-side
+              className="mt-1.5 flex flex-wrap items-center justify-center gap-x-[20px] gap-y-1 text-[11px] sm:text-[12px] font-medium uppercase tracking-[-0.01em] pointer-events-auto"
+            >
+              <span style={{ color: 'var(--fg-muted)' }}>
+                {activeProject.year
+                  ? `${activeProject.category} · ${activeProject.year}`
+                  : activeProject.category}
+              </span>
+              <Link
+                to={`/work/${activeProject.slug}`}
+                className="sweep-link font-semibold uppercase tracking-[-0.01em]"
+              >
+                VIEW PROJECT
+              </Link>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

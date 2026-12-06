@@ -375,17 +375,32 @@ export const projects: Project[] = [
 ];
 
 export const aboutContent = {
+  nameLines: ['PURVA', 'RANDIVE'] as const,
+  subtitle: 'UI/UX AND GRAPHIC DESIGNER',
+  indexLinks: [
+    { id: 'about', label: 'About', to: '#about' },
+    { id: 'work', label: 'Work', to: '/work' },
+    { id: 'logbook', label: 'Logbook', to: '/logbook' },
+    { id: 'takeaway', label: 'Takeaway', to: '/takeaway' },
+  ] as const,
+  portrait: {
+    src: '/assets/about/about-portrait.webp',
+    alt: 'Portrait of Purva Randive',
+    width: 1024,
+    height: 915,
+  },
   intro: {
     label: '(About)',
-    heading: 'A designer learning by doing.',
+    heading:
+      'Designing clean interfaces and bold visuals, from the first sketch to the final screen.',
     paragraphs: [
-      "I'm Purva, a UI/UX Design student from Mumbai, exploring the intersection of user experience, visual design, and digital storytelling.",
-      'Over three months at Crafx Studio, I worked across digital experiences, websites, and visual design projects — learning how ideas move from a brief to a finished design.',
+      'Purva Randive is a UI/UX and graphic designer based in Mumbai. She is a third-year B.Des student in User Experience Design (2024–2028) and spent 3 months as a UI/UX and graphic design intern at Crafx Studio.',
+      'During the internship she worked on websites, logos, social posts, print layouts and AI product videos for real clients, taking projects from research and wireframes to launch.',
     ],
     meta: [
+      { label: 'Studying since', value: '2024' },
+      { label: 'Internship', value: 'Crafx Studio, 3 months' },
       { label: 'Based in', value: 'Mumbai' },
-      { label: 'Focus', value: 'UI/UX, Visual & Web Design' },
-      { label: 'Internship', value: 'Crafx Studio · 3 Months' },
     ],
   },
   stats: {
