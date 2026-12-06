@@ -34,3 +34,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Original media backups (excluded from Git)
+media-backups/

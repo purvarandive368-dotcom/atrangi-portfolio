@@ -21,6 +21,15 @@ export interface ProjectLiveLink {
   url: string;
 }
 
+export interface ProjectVideo {
+  eyebrow: string;
+  title: string;
+  caption: string;
+  src: string;
+  poster: string;
+  ariaLabel: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -34,6 +43,7 @@ export interface Project {
   tools: string;
   services: string[];
   liveLinks?: ProjectLiveLink[];
+  video?: ProjectVideo;
   coverImage: string;
   coverAlt: string;
   gallery: ProjectGalleryItem[];
@@ -370,6 +380,15 @@ export const projects: Project[] = [
         'Arkannect photo booth designs, Optellix static posts & carousels, Parker Patel Snake & Ladder birthday framed layout, Flash a Fact cards 11–20, Soigne Salon & FanPick logo concepts, RV Hygiene identity, and Ekotek Pro One 3600 & Magic Bulb AI product videos.',
       outcome:
         'Delivered a versatile cross-discipline graphic portfolio spanning logos, event print, social campaigns, educational card systems, and motion production.',
+    },
+    video: {
+      eyebrow: 'Ekotek Pro One 3600',
+      title: 'AI Product Video',
+      caption:
+        'An AI-generated product film for the Ekotek Pro One 3600 inverter, created from product photos through scripting, image and video prompts, and a final edit in After Effects.',
+      src: '/assets/projects/pro-one-3600.mp4',
+      poster: '/assets/projects/pro-one-3600-poster.jpg',
+      ariaLabel: 'Ekotek Pro One 3600 AI product video',
     },
   },
   {

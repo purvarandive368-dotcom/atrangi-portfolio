@@ -6,6 +6,7 @@ import { ScrambleText } from '../components/ScrambleText';
 import { PhotoLightbox } from '../components/PhotoLightbox';
 import { StoryDrawer } from '../components/StoryDrawer';
 import { ExploreCarousel } from '../components/ExploreCarousel';
+import { CaseStudyVideoBlock } from '../components/CaseStudyVideoBlock';
 import { NotFoundPage } from './NotFoundPage';
 
 function ArrowUpRightIcon() {
@@ -256,6 +257,9 @@ export function CaseStudyPage() {
                 />
               </div>
             )}
+
+            {/* Optional Bottom Case Study Video Block */}
+            {project.video && <CaseStudyVideoBlock video={project.video} />}
           </div>
 
           {/* Column 3: Right Sticky Thumbnail Rail (Desktop) */}
