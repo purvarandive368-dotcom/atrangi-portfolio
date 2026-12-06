@@ -372,6 +372,54 @@ export const projects: Project[] = [
         'Delivered a versatile cross-discipline graphic portfolio spanning logos, event print, social campaigns, educational card systems, and motion production.',
     },
   },
+  {
+    slug: 'crafx-network',
+    title: 'Crafx Network',
+    category: 'UX Design, Web Platform, Marketplace',
+    filterGroup: 'UI/UX & Web',
+    tagline: 'Certified creative marketplace UX',
+    summary:
+      'A creative marketplace from Crafx Studio where brands hire certified designers or run design contests, and designers get discovered. I designed the UX: research, personas, user flows and information architecture.',
+    client: 'Crafx Studio',
+    role: 'UX Designer',
+    tools: 'Figma',
+    services: [
+      'UX Research',
+      'Personas',
+      'User Flows',
+      'Information Architecture',
+    ],
+    coverImage: '/assets/projects/crafx-network-cover.png',
+    coverAlt:
+      'Crafx Network hero showcase featuring the CRAFX NETWORK logo and laptop presentation',
+    gallery: [
+      {
+        id: 'crafx-network-hero',
+        src: '/assets/projects/crafx-network-cover.png',
+        alt: 'Crafx Network hero showcase',
+        caption: 'Crafx Network — UX case study cover presentation.',
+        aspect: '3/2',
+      },
+      {
+        id: 'crafx-network-full',
+        src: '/assets/projects/crafx-network-full.png',
+        alt: 'Crafx Network full UX case study',
+        caption:
+          'Crafx Network — Complete UX case study (concept, goals, personas, three user flows & information architecture).',
+        aspect: 'auto',
+      },
+    ],
+    story: {
+      brief:
+        'Crafx Network is a creative marketplace from Crafx Studio built around four core verbs: Learn. Create. Get Certified. Get Discovered. It gives Crafx Academy graduates a curated platform to be discovered through certified work, while giving brands two clear ways to collaborate: hire a certified designer directly or start a design contest.',
+      approach:
+        'Focused strictly on UX strategy and architecture: defined trust-first marketplace goals, mapped two primary user personas—Aarav Mehta (founder of an early-stage brand) and Riya Kulkarni (Crafx Certified design freelancer)—and structured a single post-sign-up role choice that splits cleanly into connected client and designer experiences.',
+      whatWasMade:
+        'UX research, marketplace goals, two detailed user personas (brand founder and certified design freelancer), three end-to-end user flows (client hires a designer, client starts a design contest, designer creates an account), and the complete dual-role information architecture covering client discovery, hiring, contests, dashboards, and designer certification and onboarding.',
+      outcome:
+        'Delivered a clear, guided marketplace UX blueprint in Figma that removes decision friction for brands seeking vetted talent and establishes a transparent certification-to-discovery path for emerging designers.',
+    },
+  },
 ];
 
 export const aboutContent = {
