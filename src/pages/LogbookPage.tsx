@@ -139,7 +139,7 @@ export function LogbookPage() {
             </div>
             <div>
               <span className="block font-bold text-[22px] tracking-[-0.04em] leading-none tabular-nums">
-                499h
+                {logbookOverview.totalHoursShort}
               </span>
               <span className="t-label text-[var(--fg-muted)] block mt-1">
                 Hours
@@ -210,7 +210,7 @@ export function LogbookPage() {
               (INTERNSHIP OVERVIEW)
             </span>
             <h2 className="t-h2 m-0 mb-10 max-w-3xl">
-              Thirteen weeks of daily work at Crafx Studio.
+              Fourteen weeks of daily work at Crafx Studio.
             </h2>
 
             {/* Key Stats Strip */}
@@ -228,7 +228,7 @@ export function LogbookPage() {
                   {logbookOverview.totalWorkingDaysLogged}
                 </div>
                 <p className="t-body-sm text-[var(--fg-muted)] mt-3 mb-0">
-                  Total working days logged
+                  {logbookOverview.totalDaysLoggedLabel}
                 </p>
               </div>
               <div>
@@ -270,7 +270,7 @@ export function LogbookPage() {
               <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[var(--fg-muted)]">Internship Role</dt>
                 <dd className="m-0 font-medium sm:text-right">
-                  {logbookOverview.role}
+                  {logbookOverview.roleDetails}
                 </dd>
               </div>
               <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">

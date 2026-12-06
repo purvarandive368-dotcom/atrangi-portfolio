@@ -33,10 +33,13 @@ export const logbookOverview = {
   semesterYear: '5th Semester, 3rd Year',
   organisation: 'Crafx Studio, Ghatkopar, Mumbai',
   role: 'UI/UX & Graphic Designer Intern',
-  duration: '07 Sep 2026 – 05 Dec 2026',
-  totalWeeks: '13',
-  totalWorkingDaysLogged: '66',
-  totalHoursWorked: '499 h 00 m',
+  roleDetails: 'UI/UX & Graphic Designer Intern (3 months, 5th Semester)',
+  duration: '07 Sep 2026 – 07 Dec 2026',
+  totalWeeks: '14',
+  totalWorkingDaysLogged: '70',
+  totalDaysLoggedLabel: '70 working days + 1 holiday (71 days logged)',
+  totalHoursWorked: '522 h 40 m',
+  totalHoursShort: '522h',
 };
 
 export const logbookWeeks: LogbookWeek[] = [
@@ -59,15 +62,15 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '08 Sep 2026',
         day: 'Tuesday',
         hours: '8 h 00 m',
-        work: 'Created the Crafx Store website on Shopify using a pre-designed theme. Set up the store structure, customised the theme, and arranged the product sections.',
+        work: 'Created the Crafx Store website on Shopify using a pre-designed theme. Set up the store structure, customised the theme and arranged the product sections.',
         learning:
-          'Learned how to work with Shopify themes, customise website sections, arrange product layouts, and build the basic structure of an e-commerce store. Challenge: modifying the layout, sections, and product cards to match the required design.',
+          'Learned how to work with Shopify themes, customise website sections, arrange product layouts and build the basic structure of an e-commerce store. Challenge: modifying the layout, sections and product cards to match the required design.',
       },
       {
         date: '09 Sep 2026',
         day: 'Wednesday',
         hours: '8 h 00 m',
-        work: 'Analysed the existing ArtBild website and redesigned it in Figma by developing its Information Architecture, content structure, navigation, page hierarchy, and overall visual design, including modern interactions, animations, and an improved Hero section.',
+        work: 'Analysed the existing ArtBild website and redesigned it in Figma by developing its Information Architecture, content structure, navigation, page hierarchy and overall visual design, including modern interactions, animations and an improved Hero section.',
         learning:
           'Learned how to analyse an existing website and convert its content into a clear Information Architecture, and how to use Figma more effectively for website redesign. Challenge: initial difficulty using Claude for the redesign and implementation; switching to Figma made the structuring and redesign easier and the task was completed successfully.',
       },
@@ -91,7 +94,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '12 Sep 2026',
         day: 'Saturday',
         hours: '7 h 50 m',
-        work: 'Created the Crafx Academy presentation covering the academy structure, content, goals, courses, services, plans, and overall concept. Researched UI8 for website UI references and explored interactive hero-section ideas for the Crafx Academy frontend.',
+        work: 'Created the Crafx Academy presentation covering the academy structure, content, goals, courses, services, plans and overall concept. Researched UI8 for website UI references and explored interactive hero-section ideas for the Crafx Academy frontend.',
         learning:
           'Learned how to structure an educational-platform presentation and organise information clearly, and how to gather UI references and inspiration from UI8.',
       },
@@ -116,7 +119,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '16 Sep 2026',
         day: 'Wednesday',
         hours: '7 h 30 m',
-        work: 'Created Instagram Highlight cover pages and banner images for LinkedIn, Behance, and other social media platforms. Wrote the caption and description for the Crafx Studio logo reveal video for Instagram. Researched design references for the Crafx Store frontend and created its base code. Assisted in finding suitable images for the packaging design.',
+        work: 'Created Instagram Highlight cover pages and banner images for LinkedIn, Behance and other social media platforms. Wrote the caption and description for the Crafx Studio logo reveal video for Instagram. Researched design references for the Crafx Store frontend and created its base code. Assisted in finding suitable images for the packaging design.',
         learning:
           'Learned how to adapt branding across different social media formats, write short captions for brand videos, and translate design references into a starting frontend structure.',
       },
@@ -126,13 +129,13 @@ export const logbookWeeks: LogbookWeek[] = [
         hours: '7 h 30 m',
         work: 'Researched and studied the Fanjoy and MerchGarage websites as references and began work on the FanPick website.',
         learning:
-          'Learned how to study live merchandise and fan-commerce websites, and to identify layout, product-display, and navigation patterns that can guide a new design.',
+          'Learned how to study live merchandise and fan-commerce websites, and to identify layout, product-display and navigation patterns that can guide a new design.',
       },
       {
         date: '18 Sep 2026',
         day: 'Friday',
         hours: '7 h 30 m',
-        work: 'FanPick: created a presentation, developed the Information Architecture (IA), and built the base frontend code for the website.',
+        work: 'FanPick: created a presentation, developed the Information Architecture (IA) and built the base frontend code for the website.',
         learning:
           "Learned how to plan a website's structure through an Information Architecture before design, and how to present a project idea clearly in a presentation.",
       },
@@ -157,7 +160,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '22 Sep 2026',
         day: 'Tuesday',
         hours: '7 h 50 m',
-        work: 'Created a new logo for FanPick: collected references, created a moodboard, and developed logo options.',
+        work: 'Created a new logo for FanPick: collected references, created a moodboard and developed logo options.',
         learning:
           'Learned the logo design process from reference research and moodboarding to developing multiple logo options.',
       },
@@ -230,7 +233,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '01 Oct 2026',
         day: 'Thursday',
         hours: '7 h 35 m',
-        work: 'Created the Estate Ease branding case study for Behance, worked on the social media post moodboard, and helped with mockups.',
+        work: 'Created the Estate Ease branding case study for Behance, worked on the social media post moodboard and helped with mockups.',
         learning:
           'Learned how to structure a branding case study for Behance and how a moodboard sets the visual direction for social media posts.',
       },
@@ -247,9 +250,9 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '05 Oct 2026',
         day: 'Monday',
         hours: '7 h 30 m',
-        work: 'Worked on the social media moodboard, finalised the Crafx social media character (inspiration-based), worked on Optellix wall branding, and created mockups.',
+        work: 'Worked on the social media moodboard, finalised the Crafx social media character (inspiration-based), worked on Optellix wall branding and created mockups.',
         learning:
-          'Learned how to develop a brand character for social media, apply branding to wall graphics, and present it through mockups.',
+          'Learned how to develop a brand character for social media, apply branding to wall graphics and present it through mockups.',
       },
       {
         date: '06 Oct 2026',
@@ -279,7 +282,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '09 Oct 2026',
         day: 'Friday',
         hours: '7 h 55 m',
-        work: 'Created the Information Architecture for Collab, defined the design direction for the Collab flows, and searched for UI design references.',
+        work: 'Created the Information Architecture for Collab, defined the design direction for the Collab flows and searched for UI design references.',
         learning:
           "Learned how to plan a product's IA and user flows and how to set a design direction from references.",
       },
@@ -306,7 +309,7 @@ export const logbookWeeks: LogbookWeek[] = [
         hours: '7 h 50 m',
         work: 'Edited mockups in Photoshop and created AI videos for Arkannect. Prepared the Crafx Marketplace document with all user flows, including the client point-of-view information architecture.',
         learning:
-          'Learned how to map out user flows for different user types and use AI tools to generate brand videos.',
+          'Learned how to mark up user flows for different user types and use AI tools to generate brand videos.',
       },
       {
         date: '13 Oct 2026',
@@ -320,9 +323,9 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '14 Oct 2026',
         day: 'Wednesday',
         hours: '7 h 35 m',
-        work: 'Created the Home screen, sign-up flow, and client-perspective website by coding in Codex, then deployed it to Vercel through GitHub.',
+        work: 'Created the Home screen, sign-up flow and client-perspective website by coding in Codex, then deployed it to Vercel through GitHub.',
         learning:
-          'Learned how to build and deploy a working website using Codex, GitHub, and Vercel together.',
+          'Learned how to build and deploy a working website using Codex, GitHub and Vercel together.',
       },
       {
         date: '15 Oct 2026',
@@ -379,7 +382,7 @@ export const logbookWeeks: LogbookWeek[] = [
         hours: '7 h 00 m',
         work: 'Continued the Ekotek Pro Plus box design.',
         learning:
-          'Learned how to refine packaging layout, hierarchy, and product information.',
+          'Learned how to refine packaging layout, hierarchy and product information.',
       },
       {
         date: '24 Oct 2026',
@@ -394,8 +397,8 @@ export const logbookWeeks: LogbookWeek[] = [
   {
     weekNumber: 8,
     dateRange: '26 Oct 2026 – 01 Nov 2026',
-    workingDaysLabel: '4 working days',
-    totalHours: '30 h 35 m',
+    workingDaysLabel: '5 working days',
+    totalHours: '38 h 15 m',
     months: ['Oct', 'Nov'],
     entries: [
       {
@@ -410,7 +413,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '27 Oct 2026',
         day: 'Tuesday',
         hours: '7 h 35 m',
-        work: 'Continued the Dev Solar company profile webpage in Google Antigravity, updated the website language, connected the project to GitHub, and made all required changes.',
+        work: 'Continued the Dev Solar company profile webpage in Google Antigravity, updated the website language, connected the project to GitHub and made all required changes.',
         learning:
           'Learned how to manage website changes through GitHub and handle language updates in a coded website.',
       },
@@ -429,6 +432,14 @@ export const logbookWeeks: LogbookWeek[] = [
         work: 'Coded the full Dev Group website and helped Aviral with the KIP case study mockup.',
         learning:
           "Learned how to scale a single webpage into a full multi-page website and support a teammate's case study.",
+      },
+      {
+        date: '30 Oct 2026',
+        day: 'Friday',
+        hours: '7 h 40 m',
+        work: 'Completed the KIP case study and the Fusion case study. Continued working on the Dev Group website and made changes to it.',
+        learning:
+          'Learned how to complete several case studies in parallel and keep a website project moving through revisions.',
       },
     ],
   },
@@ -489,8 +500,8 @@ export const logbookWeeks: LogbookWeek[] = [
   {
     weekNumber: 10,
     dateRange: '09 Nov 2026 – 15 Nov 2026',
-    workingDaysLabel: '4 working days',
-    totalHours: '30 h 40 m',
+    workingDaysLabel: '5 working days',
+    totalHours: '38 h 25 m',
     months: ['Nov'],
     entries: [
       {
@@ -505,14 +516,15 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '10 Nov 2026',
         day: 'Tuesday',
         hours: '7 h 35 m',
-        work: "Created the About Us images, including the Sir and Ma'am images, and organised a OneDrive folder of all cleaned images for the Crafx website.",
-        learning: 'Learned how to prepare and organise a clean image library for a website.',
+        work: "Created the About Us images, including the Sir and Ma'am images, and organised an OneDrive folder of all cleaned images for the Crafx website.",
+        learning:
+          'Learned how to prepare and organise a clean image library for a website.',
       },
       {
         date: '11 Nov 2026',
         day: 'Wednesday',
         hours: '7 h 30 m',
-        work: 'Worked on Crafx Dev content, design inspiration, and Information Architecture, and made changes to the Kid4Fit logo.',
+        work: 'Worked on Crafx Dev content, design inspiration and Information Architecture, and made changes to the Kid4Fit logo.',
         learning:
           "Learned how to plan a website's content and IA, and how to revise a logo from feedback.",
       },
@@ -520,7 +532,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '12 Nov 2026',
         day: 'Thursday',
         hours: '7 h 50 m',
-        work: 'Made changes to the birthday game file, created images, worked in Photoshop, and then made changes in Illustrator.',
+        work: 'Made changes to the birthday game file, created images, worked in Photoshop and then made changes in Illustrator.',
         learning:
           'Learned how to move work between Photoshop and Illustrator for different design needs.',
       },
@@ -531,6 +543,14 @@ export const logbookWeeks: LogbookWeek[] = [
         work: 'Holiday.',
         learning: '—',
         isHoliday: true,
+      },
+      {
+        date: '14 Nov 2026',
+        day: 'Saturday',
+        hours: '7 h 45 m',
+        work: "Worked on Patel's birthday frames, executed the graphics for the Dev website and finalised Kid4Fit.",
+        learning:
+          'Learned how to prepare celebration frames, apply graphics to a website and bring a brand project to its final stage.',
       },
     ],
   },
@@ -546,13 +566,14 @@ export const logbookWeeks: LogbookWeek[] = [
         day: 'Monday',
         hours: '7 h 45 m',
         work: 'Created 12 font options and three icon marks for Soigne, and started the Crafx Dev website.',
-        learning: 'Learned how to compare typefaces for a brand and start a website project.',
+        learning:
+          'Learned how to compare typefaces for a brand and start a website project.',
       },
       {
         date: '17 Nov 2026',
         day: 'Tuesday',
         hours: '7 h 50 m',
-        work: 'Made changes and created three logo marks for Soigne, developed ideas for the birthday cake, made changes to the birthday game, and created the Soigne presentation mockup.',
+        work: 'Made changes and created three logo marks for Soigne, developed ideas for the birthday cake, made changes to the birthday game and created the Soigne presentation mockup.',
         learning:
           'Learned how to refine logo marks, present brand work in a presentation, and manage several smaller tasks at once.',
       },
@@ -560,7 +581,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '18 Nov 2026',
         day: 'Wednesday',
         hours: '7 h 30 m',
-        work: 'Created AI images of the Pro One 3600, enhanced the Crafx Dev website, and created mockups for the third Soigne presentation.',
+        work: 'Created AI images of the Pro One 3600, enhanced the Crafx Dev website and created mockups for the third Soigne presentation.',
         learning:
           'Learned how to craft AI prompts for product imagery and enhance a website with refined details.',
       },
@@ -608,7 +629,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '24 Nov 2026',
         day: 'Tuesday',
         hours: '8 h 10 m',
-        work: 'Composed the Magic Bulb video, made some changes to the Pro One 3600 video, and generated images for the Go X product of Ekotek.',
+        work: 'Composed the Magic Bulb video, made some changes to the Pro One 3600 video and generated images for the Go X product of Ekotek.',
         learning: 'Learned how to manage multiple product videos at once.',
       },
       {
@@ -623,23 +644,24 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '26 Nov 2026',
         day: 'Thursday',
         hours: '7 h 20 m',
-        work: 'Created 8–9 buyer point-of-view screens for Estate Ease for desktop, phone, and tablet.',
+        work: 'Created 8–9 buyer point-of-view screens for Estate Ease for desktop, phone and tablet.',
         learning:
-          'Learned how to design a responsive experience across desktop, phone, and tablet.',
+          'Learned how to design a responsive experience across desktop, phone and tablet.',
       },
       {
         date: '27 Nov 2026',
         day: 'Friday',
         hours: '7 h 30 m',
-        work: 'Worked on the cake design for Pratik Patel Sir, reviewed the Estate Ease designs, made screens for the required changes, and arranged the screens.',
-        learning: 'Learned how to review a design critically and organise screens clearly.',
+        work: 'Worked on the cake design for Pratik Patel Sir, reviewed the Estate Ease designs, made screens for the required changes and arranged the screens.',
+        learning:
+          'Learned how to review a design critically and organise screens clearly.',
       },
     ],
   },
   {
     weekNumber: 13,
     dateRange: '30 Nov 2026 – 06 Dec 2026',
-    workingDaysLabel: '6 working days logged',
+    workingDaysLabel: '6 working days',
     totalHours: '37 h 15 m',
     months: ['Nov', 'Dec'],
     entries: [
@@ -648,14 +670,16 @@ export const logbookWeeks: LogbookWeek[] = [
         day: 'Monday',
         hours: '8 h 00 m',
         work: 'Worked on the Patel cake design and made changes to the Estate Ease screens and prototype.',
-        learning: 'Learned how to update a prototype to reflect design changes.',
+        learning:
+          'Learned how to update a prototype to reflect design changes.',
       },
       {
         date: '01 Dec 2026',
         day: 'Tuesday',
         hours: '7 h 20 m',
         work: 'Worked on the Estate Ease mobile screens and prototype and made a change to the Pro One 3600 video.',
-        learning: 'Learned how to build and link mobile screens into a prototype.',
+        learning:
+          'Learned how to build and link mobile screens into a prototype.',
       },
       {
         date: '02 Dec 2026',
@@ -669,7 +693,7 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '03 Dec 2026',
         day: 'Thursday',
         hours: '4 h 50 m',
-        work: 'Prepared the Crafx Dev change notes, worked on the Crafx Store case study, and created the Marketplace logo.',
+        work: 'Prepared the Crafx Dev change notes, worked on the Crafx Store case study and created the Marketplace logo.',
         learning:
           'Learned how to document website changes and shape a case study narrative.',
       },
@@ -677,17 +701,34 @@ export const logbookWeeks: LogbookWeek[] = [
         date: '04 Dec 2026',
         day: 'Friday',
         hours: '7 h 35 m',
-        work: 'Created Crafx Store mockups, the Crafx Network logo, and the Crafx Store product design content in text, and worked on the Crafx Marketplace case study.',
+        work: 'Created Crafx Store mockups, the Crafx Network logo, the Crafx Store product design content in text and worked on the Crafx Marketplace case study.',
         learning:
           'Learned how to present a store through mockups and develop a logo for a new network brand.',
       },
       {
         date: '05 Dec 2026',
         day: 'Saturday',
-        hours: '8 h 00 m',
-        work: 'Completed the Crafx Network website and then completed the Estate Ease flow and prototyping.',
+        hours: '—',
+        work: 'Worked on the Estate Ease flow, numbered and named the screens, then worked on the Crafx Network case study and logo.',
         learning:
-          'Learned how to arrange all the flows and prototypes across all screen sizes.',
+          'Learned how to organise a prototype flow by numbering and naming screens clearly, and how to shape a case study for a new brand.',
+      },
+    ],
+  },
+  {
+    weekNumber: 14,
+    dateRange: '07 Dec 2026 – 13 Dec 2026',
+    workingDaysLabel: '1 working day',
+    totalHours: '8 h 15 m',
+    months: ['Dec'],
+    entries: [
+      {
+        date: '07 Dec 2026',
+        day: 'Monday',
+        hours: '8 h 15 m',
+        work: 'Worked on the Crafx Network case study and finalised it. Finalised the Ekotek videos, made changes and worked on the text changes in the Ekotek video.',
+        learning:
+          'Learned how to finalise a case study for presentation and handle final text revisions in a product video.',
       },
     ],
   },
@@ -697,32 +738,32 @@ export const logbookDepartments: LogbookDepartment[] = [
   {
     name: 'UI/UX Design',
     sections:
-      'Information Architecture, user flows, mid-fidelity and responsive screens (desktop, tablet, mobile), and prototypes for Estate Ease, Crafx Marketplace, FanPick, ArtBild, and Collab.',
+      'Information Architecture, user flows, mid-fidelity and responsive screens (desktop, tablet, mobile) and prototypes for Estate Ease, Crafx Marketplace, FanPick, ArtBild and Collab',
   },
   {
     name: 'Graphic Design & Branding',
     sections:
-      'Logos and icon marks (Soigne Salon, RV Hygiene, FanPick, Crafx Network), moodboards, social media creatives, packaging, and presentation mockups.',
+      'Logos and icon marks (Soigne Salon, RV Hygiene, FanPick, Crafx Network), moodboards, social media creatives, packaging and presentation mockups',
   },
   {
     name: 'Video Editing & AI Generation',
     sections:
-      'AI image and video generation, product films for Ekotek Pro One 3600, Magic Bulb, and Mighty Lite, and editing in Adobe Premiere Pro.',
+      'AI image and video generation, product films for Ekotek Pro One 3600, Magic Bulb and Mighty Lite, editing in Adobe Premiere Pro',
   },
   {
     name: 'Web Design & Development',
     sections:
-      'Shopify store, Learnyst academy website, frontend coding with Codex and Google Antigravity, and GitHub and Vercel deployment.',
+      'Shopify store, Learnyst academy website, frontend coding with Codex and Google Antigravity, GitHub and Vercel deployment',
   },
   {
     name: 'Case Studies & Documentation',
     sections:
-      'UI/UX audit and improvement documents, Behance case studies, research documents, and presentations.',
+      'UI/UX audit and improvement documents, Behance case studies, research documents and presentations',
   },
   {
     name: 'Client Communication & Teamwork',
     sections:
-      'Attended online meetings with clients, discussed requirements, and collaborated with team members on shared projects.',
+      'Attended online meetings with clients, discussed requirements and collaborated with team members on shared projects',
   },
 ];
 
@@ -730,17 +771,17 @@ export const logbookTasksPerformed: LogbookTaskArea[] = [
   {
     title: 'UI/UX Design',
     description:
-      'Created Information Architecture, user flows, mid-fidelity screens, and prototypes, including buyer point-of-view screens for Estate Ease across desktop, tablet, and mobile, the Crafx Marketplace flows, and the FanPick and ArtBild websites.',
+      'Created Information Architecture, user flows, mid-fidelity screens and prototypes, including buyer point-of-view screens for Estate Ease across desktop, tablet and mobile, the Crafx Marketplace flows and the FanPick and ArtBild websites.',
   },
   {
     title: 'Graphic Design & Branding',
     description:
-      'Designed logos, text logos and icon marks, moodboards, social media posts and carousels, banners and highlight covers, and mockups for packaging and brand presentations using Adobe Photoshop, Illustrator, and Figma.',
+      'Designed logos, text logos and icon marks, moodboards, social media posts and carousels, banners and highlight covers, and mockups for packaging and brand presentations using Adobe Photoshop, Illustrator and Figma.',
   },
   {
     title: 'Video Editing & AI Generation',
     description:
-      'Generated AI images and videos with prompts and edited product films for Ekotek Pro One 3600, Magic Bulb, and Mighty Lite, and the Arkannect brand videos, in Adobe Premiere Pro.',
+      'Generated AI images and videos with prompts and edited product films for Ekotek Pro One 3600, Magic Bulb and Mighty Lite, and the Arkannect brand videos, in Adobe Premiere Pro.',
   },
   {
     title: 'Web Design & Development',
@@ -761,11 +802,11 @@ export const logbookTasksPerformed: LogbookTaskArea[] = [
 
 export const logbookDevelopment = {
   skills: [
-    'Adobe Photoshop, Illustrator, Premiere Pro, and After Effects',
+    'Adobe Photoshop, Illustrator, Premiere Pro and After Effects',
     'Figma UI design and prototyping',
     'AI image and video generation using prompts',
     'Frontend coding with Codex and Google Antigravity; GitHub and Vercel; backend setup on platforms like Learnyst and Shopify',
-    'Mockups, packaging, and social media creatives',
+    'Mockups, packaging and social media creatives',
   ],
   knowledge: [
     'Information Architecture and user-flow planning',
@@ -777,7 +818,7 @@ export const logbookDevelopment = {
   personalDevelopment: [
     'Confidence in communicating with clients',
     'Better time and task management across several projects',
-    'Teamwork, collaboration, and handling feedback',
+    'Teamwork, collaboration and handling feedback',
     'Professional communication in client meetings',
     'Adaptability across varied project types',
   ],
