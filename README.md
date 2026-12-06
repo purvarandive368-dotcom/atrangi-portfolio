@@ -2,7 +2,8 @@
 
 Personal UI/UX, Web & Graphic Design portfolio built with **React + Vite + TypeScript + Tailwind CSS + Framer Motion**.
 
-- **Live Website:** *(pending Vercel deployment)*
+- **Live Website:** [https://atrangi-portfolio-xi.vercel.app](https://atrangi-portfolio-xi.vercel.app)
+- **GitHub Repository:** [https://github.com/purvarandive368-dotcom/atrangi-portfolio](https://github.com/purvarandive368-dotcom/atrangi-portfolio)
 
 ## Run Locally
 
