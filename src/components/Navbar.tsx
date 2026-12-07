@@ -243,7 +243,7 @@ export function Navbar() {
                 })}
               </div>
 
-              {/* Footer Strip: Live IST Clock + Mailto Email */}
+              {/* Footer Strip: Live IST Clock + Email & Studio Links */}
               <div className="px-4 pt-3.5 pb-4 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[-0.02em]">
                   <span className="opacity-60">LOCAL TIME</span>
@@ -252,12 +252,25 @@ export function Navbar() {
                   </span>
                 </div>
 
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="w-full text-left font-bold tracking-[-0.04em] leading-tight transition-opacity hover:opacity-75 text-[21px] max-[520px]:text-[17px] no-underline text-inherit break-all"
+                <div
+                  data-nb-contact-links
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5"
                 >
-                  {siteConfig.email}
-                </a>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="text-[14px] max-[520px]:text-[13px] font-medium tracking-[-0.015em] leading-[1.5] whitespace-nowrap text-inherit no-underline hover:underline underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current rounded-[2px]"
+                  >
+                    {siteConfig.email.toLowerCase()}
+                  </a>
+                  <a
+                    href={siteConfig.studioLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14px] max-[520px]:text-[13px] font-medium tracking-[-0.015em] leading-[1.5] whitespace-nowrap text-inherit no-underline hover:underline underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current rounded-[2px]"
+                  >
+                    {siteConfig.studioLink.label}
+                  </a>
+                </div>
               </div>
             </motion.nav>
           )}
