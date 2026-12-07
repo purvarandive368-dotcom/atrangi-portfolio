@@ -80,6 +80,10 @@ export const siteConfig = {
   designerRole: 'UI/UX Design student · Mumbai',
   timeZone: 'Asia/Kolkata',
   email: 'purvarandive368@gmail.com',
+  studioLink: {
+    label: 'crafxstudio.com',
+    url: 'https://www.crafxstudio.com/',
+  },
   copyright: '© 2026 Atrangi',
   officeHours: {
     openHour: 9,
